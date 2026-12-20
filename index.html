@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VANGUARD-ISR | Multi-Modal AI & GPS-Denied Navigation</title>
+<style>
+  body { background:#060a12; color:#e2e8f0; font-family:Consolas,monospace; padding:20px; }
+  header { display:flex; justify-content:space-between; border-bottom:1px solid #1e293b; padding-bottom:12px; margin-bottom:20px; flex-wrap:wrap; }
+  h1 { color:#a855f7; font-size:1.4rem; }
+  .credits { color:#38bdf8; font-size:0.85rem; text-align:right; }
+  .grid { display:grid; grid-template-columns:1.3fr 1fr; gap:18px; }
+  @media(max-width:850px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:#0f172a; border:1px solid #1e293b; border-radius:8px; padding:16px; }
+  canvas { width:100%; height:350px; background:#03060c; border:1px solid #1e293b; border-radius:6px; }
+  button { background:#a855f7; color:#fff; border:none; padding:10px 14px; font-weight:bold; border-radius:5px; cursor:pointer; margin:10px 8px 0 0; }
+  button.gps { background:#f59e0b; color:#060a12; }
+  .box { background:#090e1a; border-left:4px solid #a855f7; padding:10px; margin-bottom:10px; font-size:0.88rem; }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>VANGUARD-ISR // MULTI-MODAL SURVEILLANCE & CONVOY AI</h1><small>Satellite Change Detection, Thermal Camo-Breaking & GPS-Denied Navigation</small></div>
+  <div class="credits"><strong>Istiak Abir & Nusrat Jahan Orin</strong><br><small>Department of ICE, BAUET</small></div>
+</header>
+<div class="grid">
+  <div class="card">
+    <canvas id="isrCanvas" width="560" height="350"></canvas>
+    <button onclick="runMission(false)">Scan Sector & Route Convoy</button>
+    <button class="gps" onclick="runMission(true)">Simulate GPS Jamming (Visual Odometry)</button>
+  </div>
+  <div class="card">
+    <div class="box" id="m2"><strong>MODULE 2 (SATELLITE SAR):</strong> Monitoring border sector...</div>
+    <div class="box" id="m6" style="border-color:#f43f5e;"><strong>MODULE 6 (THERMAL+RGB):</strong> Camouflage filter active</div>
+    <div class="box" id="m7" style="border-color:#4ade80;"><strong>MODULE 7 (CONVOY ROUTE):</strong> Awaiting threat scan</div>
+    <div class="box" id="m9" style="border-color:#f59e0b;"><strong>MODULE 9 (VISUAL ODOMETRY):</strong> GPS Lock Active</div>
+  </div>
+</div>
+<script>
+const c = document.getElementById('isrCanvas'), ctx = c.getContext('2d');
+function drawScene(gpsDenied, scanned){
+  ctx.clearRect(0,0,560,350);
+  ctx.strokeStyle='#131d31';
+  for(let i=0;i<560;i+=40){ ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i,350); ctx.stroke(); }
+  for(let j=0;j<350;j+=40){ ctx.beginPath(); ctx.moveTo(0,j); ctx.lineTo(560,j); ctx.stroke(); }
+
+  // Base & Outpost
+  ctx.fillStyle='#38bdf8'; ctx.fillRect(40,280,16,16); ctx.fillText('BASE CAMP',25,312);
+  ctx.fillStyle='#4ade80'; ctx.fillRect(480,50,16,16); ctx.fillText('OUTPOST DELTA',450,42);
+
+  if(scanned){
+    // Ambush Zone detected by Sat + Thermal
+    ctx.fillStyle='rgba(244,63,94,0.25)'; ctx.beginPath(); ctx.arc(270,130,38,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#f43f5e'; ctx.beginPath(); ctx.arc(270,130,8,0,Math.PI*2); ctx.fill();
+    ctx.fillText('CONCEALED AMBUSH (37.6°C)',210,85);
+
+    // Safe Rerouted Path via Ridge Pass
+    ctx.strokeStyle= gpsDenied ? '#f59e0b' : '#4ade80'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(48,288); ctx.lineTo(340,250); ctx.lineTo(488,58); ctx.stroke();
+    ctx.fillStyle='#e2e8f0'; ctx.fillText('SAFE RIDGE ROUTE',310,270);
+  }
+}
+function runMission(gpsDenied){
+  drawScene(gpsDenied, true);
+  document.getElementById('m2').innerHTML = `<strong>MODULE 2 (SATELLITE SAR):</strong> New trench anomaly detected at Grid [24.37N, 88.61E]`;
+  document.getElementById('m6').innerHTML = `<strong>MODULE 6 (THERMAL+RGB):</strong> <span style="color:#f43f5e;">CAMO BROKEN!</span> Thermal signature 37.6°C (96% Conf.)`;
+  document.getElementById('m7').innerHTML = `<strong>MODULE 7 (CONVOY ROUTE):</strong> North Bridge avoided -> Rerouted via <strong>Ridge-Pass</strong>`;
+  document.getElementById('m9').innerHTML = gpsDenied
+    ? `<strong>MODULE 9 (VISUAL ODOMETRY):</strong> <span style="color:#f59e0b;">GPS JAMMED!</span> Terrain feature-matching active (Drift: 0.38m)`
+    : `<strong>MODULE 9 (VISUAL ODOMETRY):</strong> Hybrid GPS + Optical Terrain Lock Verified`;
+}
+drawScene(false, false);
+</script>
+</body>
+</html>
